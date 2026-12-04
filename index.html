@@ -1,4 +1,50 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Home · Dynasty Futbol</title><link rel="stylesheet" href="style.css"></head><body><header><a href="index.html">Dynasty Futbol</a></header><main><h1>Dynasty Futbol</h1>
-<p class="muted">A fantasy football game for friends: draft real players from Europe's top leagues, manage contracts, scout young talent and beat your league week by week.</p>
-<div class="card"><p><strong>Need help?</strong> See <a href="support.html">Support</a>, or read the <a href="privacy.html">Privacy Policy</a> and <a href="terms.html">Terms of Service</a>.</p></div>
-</main><footer><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="support.html">Support</a><p>© 2026 Treble</p></footer></body></html>
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Hi Adam &amp; Baba</title>
+<style>
+  html,body{margin:0;height:100%;overflow:hidden;font-family:"Comic Sans MS","Chalkboard SE",system-ui,sans-serif;background:linear-gradient(130deg,#ff6ec4,#7873f5,#4ade80,#facc15,#ff6ec4);background-size:400% 400%;animation:bg 12s ease infinite}
+  @keyframes bg{0%{background-position:0 50%}50%{background-position:100% 50%}100%{background-position:0 50%}}
+  main{position:relative;z-index:2;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2vh;text-align:center}
+  h1{margin:0;font-size:clamp(2.2rem,9vw,6rem);color:#fff;text-shadow:4px 4px 0 #0003,0 0 30px #fff8;white-space:nowrap}
+  h1 span{display:inline-block;animation:wave 1.4s ease-in-out infinite}
+  @keyframes wave{0%,100%{transform:translateY(0) rotate(-4deg) scale(1)}50%{transform:translateY(-.25em) rotate(4deg) scale(1.15)}}
+  .rainbow{background:linear-gradient(90deg,red,orange,yellow,lime,cyan,violet,red);background-size:300%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:rb 3s linear infinite;text-shadow:none}
+  @keyframes rb{to{background-position:300%}}
+  .big{font-size:clamp(4rem,16vw,9rem);animation:spin 4s linear infinite,pulse 1s ease-in-out infinite alternate;cursor:pointer;user-select:none}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  @keyframes pulse{from{filter:drop-shadow(0 0 5px #fff)}to{filter:drop-shadow(0 0 30px gold)}}
+  p{margin:0;color:#fff;font-size:1.2rem;text-shadow:2px 2px 0 #0003}
+  .s{position:fixed;pointer-events:none;z-index:1;animation:fall linear forwards}
+  @keyframes fall{to{transform:translateY(110vh) rotate(720deg);opacity:.2}}
+  .pop{position:fixed;pointer-events:none;z-index:3;animation:pop .9s ease-out forwards}
+  @keyframes pop{to{transform:translate(var(--x),var(--y)) scale(.2) rotate(360deg);opacity:0}}
+</style></head><body>
+<main>
+  <h1 id="a"></h1>
+  <div class="big" id="star">⭐</div>
+  <h1 id="b" class="rainbow"></h1>
+  <p>(click anywhere for a sparkle explosion ✨)</p>
+</main>
+<script>
+  function letters(el,text){el.innerHTML=[...text].map((c,i)=>`<span style="animation-delay:${i*0.08}s">${c}</span>`).join("")}
+  letters(document.getElementById("a"),"Hi Adammmmmmm 👋");
+  letters(document.getElementById("b"),"Hi Babaaaaaaaaaa 🎉");
+  const bits=["✨","⭐","💖","🌟","🎉","🦄","🍕","🌈","💫","🐸"];
+  function rain(){
+    const e=document.createElement("div");e.className="s";e.textContent=bits[Math.random()*bits.length|0];
+    e.style.left=Math.random()*100+"vw";e.style.top="-5vh";e.style.fontSize=(14+Math.random()*30)+"px";
+    e.style.animationDuration=(3+Math.random()*4)+"s";document.body.appendChild(e);setTimeout(()=>e.remove(),7500);
+  }
+  setInterval(rain,150);
+  function burst(x,y){
+    for(let i=0;i<24;i++){
+      const e=document.createElement("div");e.className="pop";e.textContent=bits[Math.random()*bits.length|0];
+      e.style.left=x+"px";e.style.top=y+"px";e.style.fontSize=(18+Math.random()*24)+"px";
+      const ang=Math.random()*6.28,d=80+Math.random()*220;
+      e.style.setProperty("--x",Math.cos(ang)*d+"px");e.style.setProperty("--y",Math.sin(ang)*d+"px");
+      document.body.appendChild(e);setTimeout(()=>e.remove(),900);
+    }
+  }
+  addEventListener("pointerdown",e=>burst(e.clientX,e.clientY));
+  addEventListener("pointermove",e=>{if(Math.random()<.25){const t=document.createElement("div");t.className="pop";t.textContent="✨";t.style.left=e.clientX+"px";t.style.top=e.clientY+"px";t.style.setProperty("--x",(Math.random()*60-30)+"px");t.style.setProperty("--y","40px");document.body.appendChild(t);setTimeout(()=>t.remove(),900)}});
+</script>
+</body></html>
