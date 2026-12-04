@@ -7,8 +7,8 @@
   h1{margin:0;font-size:clamp(2.2rem,9vw,6rem);color:#fff;text-shadow:4px 4px 0 #0003,0 0 30px #fff8;white-space:nowrap}
   h1 span{display:inline-block;animation:wave 1.4s ease-in-out infinite}
   @keyframes wave{0%,100%{transform:translateY(0) rotate(-4deg) scale(1)}50%{transform:translateY(-.25em) rotate(4deg) scale(1.15)}}
-  .rainbow{background:linear-gradient(90deg,red,orange,yellow,lime,cyan,violet,red);background-size:300%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:rb 3s linear infinite;text-shadow:none}
-  @keyframes rb{to{background-position:300%}}
+  .rainbow{color:#ff3b6b;animation:hue 3s linear infinite}
+  @keyframes hue{to{filter:hue-rotate(360deg)}}
   .big{font-size:clamp(4rem,16vw,9rem);animation:spin 4s linear infinite,pulse 1s ease-in-out infinite alternate;cursor:pointer;user-select:none}
   @keyframes spin{to{transform:rotate(360deg)}}
   @keyframes pulse{from{filter:drop-shadow(0 0 5px #fff)}to{filter:drop-shadow(0 0 30px gold)}}
