@@ -17,3 +17,13 @@ th { color: var(--muted); font-weight: 600; }
 .card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px; margin: 16px 0; }
 footer { max-width: 720px; margin: 0 auto; padding: 0 20px 40px; color: var(--muted); font-size: .9rem; }
 footer a { margin-right: 14px; }
+.hero { text-align: center; padding: 28px 0 8px; }
+.hero h1 { font-size: 2.6rem; }
+.hero .muted { font-size: 1.1rem; max-width: 34em; margin: 8px auto 20px; }
+.btn { display: inline-block; background: #f4d03f; color: #0a1a33; font-weight: 800; padding: 14px 24px; border-radius: 12px; text-decoration: none; }
+.btn:hover { filter: brightness(1.06); }
+.btn small { display: block; font-weight: 600; font-size: .72rem; opacity: .75; }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin: 24px 0; }
+.grid .card { margin: 0; }
+.grid h3 { margin: 0 0 4px; font-size: 1.05rem; }
+.grid p { margin: 0; color: var(--muted); font-size: .95rem; }

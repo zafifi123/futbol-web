@@ -1,0 +1,26 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>You're invited · Dynasty Futbol</title>
+<meta property="og:type" content="website"><meta property="og:site_name" content="Dynasty Futbol">
+<meta property="og:title" content="You're invited to a Dynasty Futbol league">
+<meta property="og:description" content="Draft real players, outbid your friends and chase the title. Tap to join.">
+<meta property="og:image" content="https://treblefs.com/invite.png">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="style.css"></head><body><header><a href="index.html">Dynasty Futbol</a></header><main>
+<h1>You're invited</h1>
+<p class="muted">A friend wants you in their Dynasty Futbol league: draft real players from Europe's top leagues, bid in live auctions and beat everyone week by week.</p>
+<div class="card" id="invite"><p>Opening the app…</p></div>
+<p><a id="open" href="futbol://join" style="display:inline-block;background:#f4d03f;color:#0a1a33;font-weight:800;padding:14px 22px;border-radius:12px;text-decoration:none">Open in Dynasty Futbol</a></p>
+<p class="muted">Don't have the app yet? <a href="https://testflight.apple.com/join/REPLACE_ME">Get it on TestFlight</a> (the App Store release is coming soon), then tap this link again or enter the code under <em>Join with a code</em>.</p>
+</main><footer><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="support.html">Support</a><p>© 2026 Treble · <a href="mailto:support@treblefs.com">support@treblefs.com</a></p></footer>
+<script>
+  var code = (new URLSearchParams(location.search).get("code") || "").toUpperCase().replace(/[^A-Z0-9]/g, "");
+  var box = document.getElementById("invite"), open = document.getElementById("open");
+  if (code.length === 6) {
+    box.innerHTML = "<p>Your invite code</p><p style='font-size:2rem;font-weight:800;letter-spacing:.2em'>" + code + "</p>";
+    open.href = "futbol://join?code=" + code;
+    // On a phone with the app, jump straight in; otherwise the button and the code are still here.
+    if (/iPhone|iPad/.test(navigator.userAgent)) setTimeout(function () { location.href = open.href; }, 400);
+  } else {
+    box.innerHTML = "<p>This invite link looks incomplete. Ask your friend to send it again.</p>";
+    open.style.display = "none";
+  }
+</script></body></html>
